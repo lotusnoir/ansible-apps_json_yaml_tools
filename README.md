@@ -39,7 +39,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 
 | Variable | Default | Description |
 |----------|---------|--------------|
-| `yq_version` | `4.46.1` | Version to install, or `latest` (resolved with the GitHub API when `yq_install_origin` is `internet`). |
+| `yq_version` | `4.55.1` | Version to install, or `latest` (resolved with the GitHub API when `yq_install_origin` is `internet`). |
 | `yq_install_force` | `false` | Install again even if the version is already the right one. |
 | `yq_install_origin` | `internet` | `internet` downloads `yq_dl_url`, `local` copies `yq_local_files` from the controller. |
 | `yq_dl_executor` | `host` | With `internet`: `host` downloads on the managed host, `localhost` downloads on the controller then copies to the host. |
@@ -76,7 +76,7 @@ Internal variables (`vars/main.yml`): `_yq_release_api_url`, and `_yq_default_ve
 
 ## Examples
 
-Default behavior: install jq from the system package manager and yq 4.46.1 downloaded directly by the managed host into /usr/local/bin.
+Default behavior: install jq from the system package manager and yq 4.55.1 downloaded directly by the managed host into /usr/local/bin.
 
 ```yaml
 ---

@@ -29,7 +29,9 @@
       ansible.builtin.command: /usr/local/bin/yq --version
       register: __yq_version
       changed_when: false
-      failed_when: __yq_version.stdout is not search('version v4\.46\.1$')
+      failed_when: __yq_version.stdout is not search('version v' ~ (__yq_wanted | regex_escape) ~ '$')
+      vars:
+        __yq_wanted: "{{ (lookup('file', lookup('env', 'MOLECULE_PROJECT_DIRECTORY') ~ '/defaults/main.yml') | from_yaml).yq_version }}"
 
     - name: Search leftovers in /tmp
       ansible.builtin.find:
