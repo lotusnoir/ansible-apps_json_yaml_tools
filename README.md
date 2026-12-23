@@ -48,9 +48,9 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `yq_distrib` | `linux` | Operating system of the binary. |
 | `yq_pkg_name` | `yq_{{ yq_distrib }}_{{ yq_arch }}` | File name of the release binary. |
 | `yq_dl_url` | `https://github.com/mikefarah/yq/releases/download/v{{ yq_version }}/{{ yq_pkg_name }}` | Download URL. |
-| `yq_checksum_url` | `{{ yq_dl_url | dirname }}/checksums-bsd` | Checksum file of the release. Empty to disable the verification: internal mirror without this file, or old releases which do not publish it (4.30.8 for example). |
+| `yq_checksum_url` | `{{ yq_dl_url \| dirname }}/checksums-bsd` | Checksum file of the release. Empty to disable the verification: internal mirror without this file, or old releases which do not publish it (4.30.8 for example). |
 | `yq_temp_dir` | `/tmp` | Where the temporary download directory is created on the host. Must allow writing by root only or have the sticky bit. |
-| `yq_local_files` | `~/Downloads/shared-files/{{ role_path | basename }}/{{ yq_pkg_name }}` | Path of the binary on the controller, with `yq_install_origin: local`. Its checksum is not verified. |
+| `yq_local_files` | `~/Downloads/shared-files/{{ role_path \| basename }}/{{ yq_pkg_name }}` | Path of the binary on the controller, with `yq_install_origin: local`. Its checksum is not verified. |
 
 Internal variables (`vars/main.yml`): `_yq_release_api_url`, and `_yq_default_version`, installed when `yq_version` is `latest`, the GitHub API does not answer and yq is not installed yet.
 
@@ -63,7 +63,7 @@ Internal variables (`vars/main.yml`): `_yq_release_api_url`, and `_yq_default_ve
 
 ## Generated files layout
 
-```
+```text
 {{ yq_install_dir }}/yq
 
 ```
